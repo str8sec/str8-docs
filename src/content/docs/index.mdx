@@ -21,7 +21,7 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from "@astrojs/starlight/components";
+import WuiCard from "../../components/WuiCard.astro";
 
 <div class="metric-strip">
   <div class="metric-card">
@@ -44,21 +44,37 @@ import { Card, CardGrid } from "@astrojs/starlight/components";
 
 ## Explore the documentation
 
-<CardGrid stagger>
-  <Card title="1-Command Self-Host" icon="rocket">
+<div class="wui-card-grid">
+  <WuiCard
+    title="1-Command Self-Host"
+    icon="dashboardApp"
+    href="/getting-started/quickstart/"
+    linkText="Start deploying"
+  >
     Deploy the Native Rust Core stack with automatic HTTPS via Caddy or evaluate locally in 2 minutes using the zero-API-key sandbox script.
-    [Start deploying](/getting-started/quickstart/)
-  </Card>
-  <Card title="Endpoint Agent & eBPF" icon="laptop">
-    Cross-platform Rust endpoint agent (`soar-agent`) with FIM, ransomware canaries, local static detection, process-chain rules, and optional Linux `aya` eBPF probes.
-    [Read agent docs](/agent/enrollment/)
-  </Card>
-  <Card title="AI Triage & Multi-Channel HITL" icon="approve-check-circle">
+  </WuiCard>
+  <WuiCard
+    title="Endpoint Agent & eBPF"
+    icon="indexPatternApp"
+    href="/agent/enrollment/"
+    linkText="Read agent docs"
+  >
+    Cross-platform Rust endpoint agent (<code>soar-agent</code>) with FIM, ransomware canaries, local static detection, process-chain rules, and optional Linux <code>aya</code> eBPF probes.
+  </WuiCard>
+  <WuiCard
+    title="AI Triage & Multi-Channel HITL"
+    icon="machineLearningApp"
+    href="/operations/alert-channels/"
+    linkText="Configure integrations"
+  >
     Confidence-based 6-tier autonomy with runtime LLM routing and interactive approvals across Web Console, Telegram, Slack Block Kit, Discord, Teams, and PagerDuty.
-    [Configure integrations](/operations/alert-channels/)
-  </Card>
-  <Card title="Security, Threat Model & Benchmarks" icon="document">
-    Inspect trust boundaries, MITRE ATT&CK and D3FEND coverage, reproducible JSON benchmarks, and a real-world 4-layer `trojan.yogi` incident post-mortem.
-    [Review security model](/security/threat-model/)
-  </Card>
-</CardGrid>
+  </WuiCard>
+  <WuiCard
+    title="Security, Threat Model & Benchmarks"
+    icon="securityAnalyticsApp"
+    href="/security/threat-model/"
+    linkText="Review security model"
+  >
+    Inspect trust boundaries, MITRE ATT&amp;CK and D3FEND coverage, reproducible JSON benchmarks, and a real-world 4-layer <code>trojan.yogi</code> incident post-mortem.
+  </WuiCard>
+</div>

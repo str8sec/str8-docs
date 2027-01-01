@@ -108,3 +108,99 @@
   font-size: 0.85rem;
   color: var(--sl-color-gray-3);
 }
+
+/* Official OpenSearch UI / Wazuh two-tone app icons & cards */
+.ouiIcon--app {
+  fill: #e2e7f0;
+  display: block;
+  flex-shrink: 0;
+}
+
+.ouiIcon--app .ouiIcon__fillSecondary {
+  fill: #2a7efb;
+}
+
+:root[data-theme="light"] .ouiIcon--app {
+  fill: #343741;
+}
+
+:root[data-theme="light"] .ouiIcon--app .ouiIcon__fillSecondary {
+  fill: #006bb4;
+}
+
+.wui-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.wui-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--sl-color-hairline);
+  background: var(--sl-color-bg-nav);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.wui-card:hover {
+  border-color: var(--sl-color-accent);
+  transform: translateY(-1px);
+}
+
+.wui-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.wui-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--sl-color-hairline);
+  background: var(--sl-color-bg);
+  flex-shrink: 0;
+}
+
+.wui-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--sl-color-white);
+}
+
+.wui-card-body {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--sl-color-gray-2);
+  flex: 1;
+}
+
+.wui-card-body code {
+  font-size: 0.86em;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: var(--sl-color-bg-inline-code);
+}
+
+.wui-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.wui-card-link:hover {
+  text-decoration: underline;
+}
