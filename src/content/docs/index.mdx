@@ -23,7 +23,7 @@ hero:
 
 import WuiCard from "../../components/WuiCard.astro";
 
-<div class="metric-strip">
+<div class="metric-strip not-content">
   <div class="metric-card">
     <strong>3.00s</strong>
     <span>Mean malware auto-containment MTTR (N=30, EICAR drop to locked vault)</span>
@@ -44,7 +44,7 @@ import WuiCard from "../../components/WuiCard.astro";
 
 ## Explore the documentation
 
-<div class="wui-card-grid">
+<div class="wui-card-grid not-content">
   <WuiCard
     title="1-Command Self-Host"
     icon="dashboardApp"
@@ -76,5 +76,21 @@ import WuiCard from "../../components/WuiCard.astro";
     linkText="Review security model"
   >
     Inspect trust boundaries, MITRE ATT&amp;CK and D3FEND coverage, reproducible JSON benchmarks, and a real-world 4-layer <code>trojan.yogi</code> incident post-mortem.
+  </WuiCard>
+  <WuiCard
+    title="MCP Server & External AI Agents"
+    icon="graphApp"
+    href="/operations/mcp-and-api-keys/"
+    linkText="Connect AI agents"
+  >
+    Connect Antigravity (<code>agy</code>), Claude Code, Codex, Cursor, or OpenCode via the stdlib JSON-RPC 2.0 MCP server and 2FA-gated scoped API keys.
+  </WuiCard>
+  <WuiCard
+    title="Observability, TUI & Control Plane"
+    icon="monitoringApp"
+    href="/operations/observability/"
+    linkText="Explore operations"
+  >
+    Monitor fleets with Prometheus <code>/metrics</code>, the Rust <code>soar-tui</code> console, SHA-256 hash-chained audit verification, and SQLite or PostgreSQL storage.
   </WuiCard>
 </div>
