@@ -15,12 +15,15 @@ All control-plane routes enforce constant-time **Bearer token** validation (`FLE
 | `POST` | `/api/heartbeat` | Endpoint heartbeat + Quarantine Vault `manifest.json` sync (alias: `/api/agents/heartbeat`) |
 | `POST` | `/api/events` | Ingest normalized security event into SQLite/PostgreSQL and mirror to `soar-indexer-rs` |
 | `GET` | `/api/events` | Paginated server-side search (`q`, `severity`, `agent_id`, time window, triage status) |
+| `POST` | `/api/ingest/falco` | Normalize and ingest Falco JSON runtime alerts (extracts priority, hostname, `proc.cmdline`, MITRE tags) |
+| `POST` | `/api/ingest/suricata` | Normalize and ingest Suricata EVE JSON alerts (`alert.signature`, `signature_id`, severity, src/dest flow) |
+| `POST` | `/api/ingest/generic` | Normalize and ingest generic external security webhooks (CrowdSec, OPNsense, custom detectors) |
 
 ## 2. Active Response command queue
 
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/api/commands` | Queue a containment or scan command (`quarantine`, `restore`, `sinkhole`, `unsinkhole`, `scan`) |
+| `POST` | `/api/commands` | Queue a containment or scan command (`quarantine`, `restore`, `sinkhole`, `unsinkhole`, `block_ip`, `unblock_ip`, `scan`) |
 | `GET` | `/api/agents/commands` | Agent long-poll endpoint fetching queued commands for its `agent_id` |
 | `POST` | `/api/agents/ack` | Agent execution acknowledgement (`succeeded` / `failed`) updating command and triage state |
 

@@ -54,6 +54,7 @@ export default defineConfig({
             { label: "Quick Start (Self-Host)", slug: "getting-started/quickstart" },
             { label: "2-Minute Sandbox Demo", slug: "getting-started/sandbox-demo" },
             { label: "Web Console Tour", slug: "getting-started/console-tour" },
+            { label: "How str8 Compares", slug: "getting-started/comparison" },
           ],
         },
         {
