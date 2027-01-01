@@ -1,0 +1,16 @@
+# Build output
+dist/
+.astro/
+.cloudflare/
+
+# Dependencies
+node_modules/
+
+# Environment & local state
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.log

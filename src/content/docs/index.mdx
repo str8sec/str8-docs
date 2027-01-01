@@ -1,0 +1,65 @@
+---
+title: str8 Documentation
+description: Self-hosted open-source SOAR built on a Native Rust Core with AI triage, multi-source threat intelligence, and Human-in-the-Loop governance.
+template: splash
+hero:
+  title: Self-hosted Rust SOAR that contains threats in seconds
+  tagline: Replace a 4.5 GiB Wazuh/JVM and n8n stack with native Rust components, multi-source threat intel consensus, and reversible Human-in-the-Loop active response.
+  image:
+    light: ../../assets/str8-logo-dark.png
+    dark: ../../assets/str8-logo-white.png
+    alt: str8 Security Threat Response
+  actions:
+    - text: Quick Start
+      link: /getting-started/quickstart/
+      icon: right-arrow
+    - text: 2-Minute Sandbox Demo
+      link: /getting-started/sandbox-demo/
+      variant: secondary
+    - text: GitHub (v2.0.0)
+      link: https://github.com/str8sec/str8
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<div class="metric-strip">
+  <div class="metric-card">
+    <strong>3.00s</strong>
+    <span>Mean malware auto-containment MTTR (N=30, EICAR drop to locked vault)</span>
+  </div>
+  <div class="metric-card">
+    <strong>39.57 MiB</strong>
+    <span>soar-indexer-rs RAM footprint across 441,132 indexed documents</span>
+  </div>
+  <div class="metric-card">
+    <strong>5.49 MiB</strong>
+    <span>str8-flow idle RAM vs ~455 MiB in legacy Node.js n8n</span>
+  </div>
+  <div class="metric-card">
+    <strong>7-10 MB</strong>
+    <span>soar-agent endpoint RSS across Linux, Windows, and macOS</span>
+  </div>
+</div>
+
+## Explore the documentation
+
+<CardGrid stagger>
+  <Card title="1-Command Self-Host" icon="rocket">
+    Deploy the Native Rust Core stack with automatic HTTPS via Caddy or evaluate locally in 2 minutes using the zero-API-key sandbox script.
+    [Start deploying](/getting-started/quickstart/)
+  </Card>
+  <Card title="Endpoint Agent & eBPF" icon="laptop">
+    Cross-platform Rust endpoint agent (`soar-agent`) with FIM, ransomware canaries, local static detection, process-chain rules, and optional Linux `aya` eBPF probes.
+    [Read agent docs](/agent/enrollment/)
+  </Card>
+  <Card title="AI Triage & Multi-Channel HITL" icon="approve-check-circle">
+    Confidence-based 6-tier autonomy with runtime LLM routing and interactive approvals across Web Console, Telegram, Slack Block Kit, Discord, Teams, and PagerDuty.
+    [Configure integrations](/operations/alert-channels/)
+  </Card>
+  <Card title="Security, Threat Model & Benchmarks" icon="document">
+    Inspect trust boundaries, MITRE ATT&CK and D3FEND coverage, reproducible JSON benchmarks, and a real-world 4-layer `trojan.yogi` incident post-mortem.
+    [Review security model](/security/threat-model/)
+  </Card>
+</CardGrid>
