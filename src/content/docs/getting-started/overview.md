@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: What str8 does, who it is built for, and how the v2.0.0 Native Rust Core works.
+description: What str8 does, who it is built for, and how the v2.1.0 Native Rust Core works.
 ---
 
 **str8** (Security Threat Response) is an open-source, self-hosted Security Orchestration, Automation, and Response (SOAR) platform licensed under **GNU GPL v2.0**.
@@ -14,11 +14,11 @@ Small security teams, homelabs, and SMEs face an awkward gap:
 - **Commercial SOAR platforms** (Cortex XSOAR, Splunk SOAR) require heavy enterprise licensing and dedicated infrastructure.
 - **Traditional open-source SIEM/SOAR stacks** (Wazuh Indexer on JVM + Manager + Node.js orchestrators) routinely consume **4.5 GiB to 16 GiB of RAM** just to stay idle and still emit raw file-integrity alerts without automated triage.
 
-**str8 v2.0.0** closes that gap with a **Native Rust SOAR Core**:
+**str8 v2.1.0** closes that gap with a **Native Rust SOAR Core**:
 
 | Component | Role | Typical Footprint |
 |---|---|---|
-| `soar-agent` | Cross-platform Rust endpoint sensor (FIM, USB, canaries, static detection, process chains, optional Linux eBPF) | ~5.4 MB Linux binary, ~7-10 MB RSS |
+| `soar-agent` | Cross-platform Rust endpoint sensor (FIM, USB, canaries, YARA/Sigma/static detection, process chains, optional Linux eBPF, quarantine, sinkhole, `block_ip`) | ~5.4 MB Linux binary, ~7-10 MB RSS |
 | `soar-indexer-rs` | OpenSearch-compatible Axum + SQLite WAL/FTS5 indexer (`:9200`) | 39.57 MiB RAM (441,132 docs) |
 | `str8-flow` | Native Rust workflow orchestrator (`:7700`) | 5.49 MiB idle RAM |
 | `control-plane-rs` | Unified Rust Axum control plane (`str8-control-plane`, SQLite or PostgreSQL) | Single low-footprint binary |

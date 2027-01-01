@@ -20,7 +20,7 @@ Runtime secrets live strictly in `.env` (`chmod 600`, gitignored). Generate stro
 
 | Variable | Description |
 |---|---|
-| `FLEET_COMMAND_TOKEN` | Shared Bearer secret between Dashboard/Orchestrator and Control Plane (min 32 chars) |
+| `FLEET_COMMAND_TOKEN` | Shared Bearer secret between Dashboard/Orchestrator and Control Plane (min 32 chars); also authenticates `POST /api/ingest/{falco,suricata,generic}` alongside scoped M2M keys |
 | `SOAR_SETTINGS_ENCRYPTION_KEY` | Encryption-at-rest key for AI/TI/Notification keys stored in SQLite (min 32 chars) |
 | `ALERT_LOG_TOKEN` | Fail-closed Bearer token for `alert-log` / `control-plane-rs` HITL decision registry |
 | `SOAR_WEBHOOK_SECRET` | Shared webhook secret verifying `soar-agent` and `tg-callback-poller` requests |
@@ -33,6 +33,7 @@ Runtime secrets live strictly in `.env` (`chmod 600`, gitignored). Generate stro
 
 | Variable | Description |
 |---|---|
+| `STR8_CP_BIND` | Bind address and port for `str8-control-plane` (default `127.0.0.1:8085`) |
 | `STR8_CP_DATABASE_URL` | `sqlite:///state/control-plane.db` (default) or `postgres://user:pass@host/db` (`--features postgres`) |
 | `STR8_CP_TOKEN` | Bearer token (falls back to `FLEET_COMMAND_TOKEN` or `ALERT_LOG_TOKEN`) |
 | `STR8_CP_LEGACY_UPSTREAM` | Optional upstream URL (for example `http://127.0.0.1:8080`) for strangler-fig route forwarding |
@@ -42,8 +43,10 @@ Runtime secrets live strictly in `.env` (`chmod 600`, gitignored). Generate stro
 
 | Variable | Description |
 |---|---|
-| `SOAR_STATIC_RULES` | Path to custom JSON static detection rules (`--static-rules`) |
+| `SOAR_STATIC_RULES` | Path to custom `.json` or `.yar`/`.yara` static rule file or directory (`--static-rules`) |
+| `SOAR_SIGMA_RULES` | Path to Sigma YAML (`.yml`/`.yaml`) `process_creation` rule file or directory (`--sigma-rules`, rule `110100`) |
 | `SOAR_EBPF_ENABLED` | Set to `1` to opt into Linux `aya` eBPF kernel probes (`--ebpf`, requires `--features ebpf`) |
+| `SOAR_ALLOW_PRIVATE_IP_BLOCK` | `0`/`false` by default; set to `1` only if `block_ip` must be allowed to target RFC1918 private LAN addresses |
 
 ## Notifications, Threat Intel & Observability
 

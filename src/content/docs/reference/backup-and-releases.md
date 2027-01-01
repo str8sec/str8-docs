@@ -30,7 +30,7 @@ docker compose up -d
 ```bash
 # 1. Generate compose files without starting services
 curl -fsSL https://raw.githubusercontent.com/str8sec/str8/main/deploy/selfhost/install.sh \
-  | sudo bash -s -- --no-start --version 2.0.0
+  | sudo bash -s -- --no-start --version 2.1.0
 
 # 2. Restore .env and named volumes
 cp /opt/str8-backups/.env /opt/str8/.env && chmod 600 /opt/str8/.env
@@ -49,6 +49,7 @@ docker compose up -d
 
 ## 3. Release history highlights
 
+- **`v2.1.0`**: Pure-Rust YARA (`.yar`/`.yara`) and Sigma YAML (`process_creation`, `110100`) rule loaders in `soar-agent`, reversible host firewall IP blocking (`block_ip` / `unblock_ip`), and universal external alert ingestion (`POST /api/ingest/{falco,suricata,generic}`).
 - **`v2.0.0`**: Unified Rust control plane (`control-plane-rs`, SQLite + PostgreSQL), optional Linux `aya` eBPF sensor (`110060-110062`), and `legacy/` separation for frozen n8n/Wazuh baselines.
 - **`v1.6.0`**: Pure-Rust local static detection (`100020-100026`), multi-channel HITL (Slack Block Kit, Discord, Teams, PagerDuty, HMAC Webhooks), Prometheus `/metrics`, zero-key `demo-sandbox.py`, `SHA256SUMS.txt` + GitHub build provenance attestations, and `.deb`/Homebrew/Winget packaging.
 - **`v1.5.0`**: Complete English localization across the Next.js WUI, `/install`, and AI summaries.

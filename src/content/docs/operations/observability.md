@@ -12,7 +12,7 @@ Standard Prometheus 0.0.4 exposition endpoints are available across core service
 | Service | Endpoint | Metrics Exposed |
 |---|---|---|
 | `fleet-monitor` | `http://127.0.0.1:8080/metrics` | Fleet agent counts, event ingestion rates, command queue depths, cache hits, HTTP latency |
-| `control-plane-rs` | `http://127.0.0.1:8081/metrics` | Rust control plane request counters, HITL decision counts, active command queues |
+| `control-plane-rs` | `http://127.0.0.1:8085/metrics` | Rust control plane request counters, HITL decision counts, active command queues |
 | `alert-log` | `http://127.0.0.1:8091/metrics` | Outbound alert delivery, pending/resolved/escalated HITL decisions |
 | `soar-indexer-rs` | `http://127.0.0.1:9200/metrics` | Indexed document count, FTS5 query latency, SQLite WAL stats |
 
@@ -59,5 +59,5 @@ Or on `control-plane-rs`:
 
 ```bash
 curl -fsS -X POST -H "Authorization: Bearer $FLEET_COMMAND_TOKEN" \
-  "http://127.0.0.1:8081/api/audit/verify"
+  "http://127.0.0.1:8085/api/audit/verify"
 ```

@@ -43,11 +43,11 @@ Build a local `.deb` package from a release binary using `packaging/deb/build-de
 ```bash
 ./packaging/deb/build-deb.sh \
   --binary agent-rs/target/x86_64-unknown-linux-musl/release/soar-agent \
-  --version 2.0.0 \
+  --version 2.1.0 \
   --arch amd64 \
   --out dist/
 
-sudo apt install ./dist/soar-agent_2.0.0_amd64.deb
+sudo apt install ./dist/soar-agent_2.1.0_amd64.deb
 ```
 
 ### Homebrew, Winget, NixOS, and Ansible

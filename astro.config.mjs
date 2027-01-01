@@ -97,7 +97,7 @@ export default defineConfig({
           label: "Reference",
           items: [
             { label: "Environment Variables", slug: "reference/env-vars" },
-            { label: "Control Plane API (v2.0)", slug: "reference/control-plane-api" },
+            { label: "Control Plane API", slug: "reference/control-plane-api" },
             { label: "Backup, Restore & Releases", slug: "reference/backup-and-releases" },
           ],
         },

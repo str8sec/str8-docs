@@ -23,13 +23,13 @@ In **v2.0.0**, frozen legacy baseline files were moved into [`legacy/`](https://
 | Path | Status | Purpose |
 |---|---|---|
 | `agent-rs/`, `soar-indexer-rs/`, `control-plane-rs/`, `soar-flow-workflows/`, `soar-tui/` | **Active Default** | All new detection rules, control-plane endpoints, and operational features target these crates |
-| `legacy/n8n-workflows/` | **Archived Baseline** | Retained for JSON CI validation and Chapter IV thesis benchmarks (`n8n 2.48.8` vs `str8-flow`) |
+| `legacy/n8n-workflows/` | **Archived Baseline** | Retained for JSON CI validation and comparative baseline benchmarks (`n8n 2.48.8` vs `str8-flow`) |
 | `legacy/config/wazuh/` & `wazuh-docker/` | **Optional Legacy Profile** | Disabled by default (`WAZUH_ENABLED=false`) |
 | `legacy/scripts/` (`custom-n8n.py`, `patch-n8n-*.py`, `sync-wazuh-config.sh`) | **Frozen Archive** | No new features added |
 
 ## Migrating an older Wazuh/n8n deployment
 
-1. Set `WAZUH_ENABLED=false`, `SOAR_INDEXER_SYNC=true`, and `INDEXER_URL=http://soar-indexer:9200` in `.env`.
+1. Set `WAZUH_ENABLED=false`, `SOAR_INDEXER_SYNC=true`, and `WAZUH_INDEXER_URL=http://soar-indexer:9200` in `.env`.
 2. Start the native core stack (`docker compose up -d`).
 3. Enroll endpoints with `soar-agent` via `/install` so FIM, static detection, and process-chain alerts flow directly into the control plane and `soar-indexer-rs`.
 4. Apply `scripts/firewall-soar.sh` to drop unused legacy Wazuh ingress ports (`1514`, `1515`, `514`, `55000`) from non-loopback interfaces.

@@ -1,5 +1,5 @@
 ---
-title: Control Plane API (v2.0)
+title: Control Plane API
 description: HTTP API reference for str8-control-plane (control-plane-rs) and fleet-monitor covering fleet telemetry, HITL decisions, Active Response, and audit verification.
 ---
 

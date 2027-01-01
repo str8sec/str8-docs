@@ -11,7 +11,7 @@ The **str8 Web User Interface (WUI)** separates investigation workflows cleanly 
 |---|---|---|
 | **Security events** | Alert timeline & fleet aggregation | Track daily alert trends, top active agents, server-side search (`q`, `severity`, `agent_id`, `24h`-`90d`), CSV export, triage status lifecycle, and quick Active Response. |
 | **Threat Intel** | IoC reputation & AI reasoning | Inspect verdicts (`MALICIOUS`, `SUSPICIOUS`, `BENIGN`), active LLM reasoning, MITRE ATT&CK mapping, OSINT pivots, and quarantine controls. |
-| **Integrity monitoring (FIM)** | Per-file inventory & host forensics | Audit monitored files by path with `User`, `Group`, `Size`, `Inode`, `MD5`, `SHA1`, `SHA256`, permissions, and change history. |
+| **Integrity monitoring (FIM)** | Per-file inventory & host forensics | Audit monitored files by path with `User`, `Group`, `Size`, `Inode`, `SHA-256`, permissions, and change history. |
 
 ## Security events
 

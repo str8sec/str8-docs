@@ -3,7 +3,7 @@ title: "Case Study: Trojan.Yogi"
 description: Real-world production incident where str8 caught and quarantined a 4-layer Windows trojan (trojan.yogi/gencirc) on a Linux workstation.
 ---
 
-On **22 November 2026 at 22:43:51 WITA**, a real Windows trojan disguised as a PNG image (`image_2026-11-01_11-39-51.png.exe`, `24,377,496` bytes) landed in `/home/ravi/Downloads/Telegram Desktop/` on workstation `nixbox` (Agent `009`). This was **not a simulation or EICAR test**.
+On **22 November 2026 at 22:43:51 WITA**, a real Windows trojan disguised as a PNG image (`image_2026-11-01_11-39-51.png.exe`, `24,377,496` bytes) landed in `~/Downloads/Telegram Desktop/` on workstation `nixbox` (Agent `009`). This was **not a simulation or EICAR test**.
 
 ## 1. Real-time SOAR response timeline
 

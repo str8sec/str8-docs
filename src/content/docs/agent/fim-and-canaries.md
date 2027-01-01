@@ -19,7 +19,7 @@ By default, `soar-agent` monitors:
 When a file lands or changes:
 
 1. `soar-agent` drops staging artifacts (`*.part`, `*.crdownload`, `.tmp`), 0-byte placeholders, and benign exported chat media before dispatching alerts.
-2. It computes streaming `MD5`, `SHA1`, and `SHA256` hashes alongside host metadata (`user`, `group`, `size`, `inode`, `permissions`, `mtime`).
+2. It computes streaming `SHA-256` hashes alongside host metadata (`user`, `group`, `size`, `inode`, `permissions`, `mtime`).
 3. Only the lightweight JSON metadata payload (1-2 KB) is sent to the orchestrator webhook; raw file bytes never leave the host.
 4. If the control plane is temporarily unreachable, events buffer locally in `event-spool.jsonl` (bounded to 200 items) and replay automatically on reconnect.
 

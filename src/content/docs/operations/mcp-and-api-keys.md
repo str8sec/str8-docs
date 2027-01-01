@@ -15,8 +15,8 @@ description: Connect Antigravity (agy), Claude Code, Codex, Cursor, or OpenCode 
 |---|---|
 | `read:fleet` | List agents, heartbeats, health status, and Quarantine Vault inventory |
 | `read:intel` | Query events, MITRE hits, threat intel cache, and AI triage verdicts |
-| `write:investigations` | Update alert triage lifecycle and analyst notes |
-| `write:actions` | Queue Active Response commands (`quarantine`, `restore`, `sinkhole`, `scan`) |
+| `write:investigations` | Update alert triage lifecycle, save analyst notes, and ingest external alerts via `POST /api/ingest/{falco,suricata,generic}` |
+| `write:actions` | Queue Active Response commands (`quarantine`, `restore`, `sinkhole`, `unsinkhole`, `block_ip`, `unblock_ip`, `scan`) |
 
 Keys are stored solely as SHA-256 hashes in SQLite and can be rotated or revoked instantaneously.
 
@@ -40,6 +40,13 @@ Add `scripts/soar_mcp_server.py` to your MCP client configuration (Antigravity `
 ```
 
 The Web Console also generates a ready-to-paste **AI Agent Setup Prompt** and cURL examples right beside your newly issued key.
+
+### Exposed MCP tools
+
+- `soar_get_fleet_status`, `soar_list_agents`, `soar_get_stats` (`read:fleet`)
+- `soar_get_threat_events`, `soar_lookup_hash`, `soar_list_investigations` (`read:intel`)
+- `soar_save_investigation` (`write:investigations`)
+- `soar_execute_command` supporting `quarantine`, `restore`, `sinkhole`, `unsinkhole`, `block_ip`, `unblock_ip`, and `scan` (`write:actions`)
 
 ## 3. Governance for AI-triggered actions
 
